@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sixth Practice</title>
+</head>
+<body>
+    <h2 style="text-align: center;">Practice 6: JavaScript</h2>
+    <h4>Practicing: </h4>
+    <ul>
+        <li>JavaScript DOMS</li>
+    </ul>
+
+    <h4>Go to Console to see the Outputs</h4>
+
+    <br>
+    <div id="container">
+        <div>
+            <h6 style="display: none;">The first child of the div</h6>
+            <h6 style="display: none;">This div is hidden</h6>
+        </div>
+        <h3 id="heading"><i>Practicing Some DOM using HTML, CSS & JavaScript: </i></h3>
+        <h4 class="subheadings">3 Musketeers of Web Dev: </h4>
+        <ol>
+            <li>HTML (structure),</li>
+            <li>CSS (style) &</li>
+            <li>JS (logic)</li>
+        </ol>
+
+        <h4 class="subheadings">Window Object: </h4>
+        <ul>
+            <li>The window object represents an open window in a browser.</li>
+            <li>It is browser's object not JavaScript's.</li>
+            <li>It is automatically created by browser.</li>
+            <li>It is a global object with lots of properties & methods.</li>
+        </ul>
+
+        <h4 class="subheadings">DOM - Document Object Model: </h4>
+        <ul>
+            <li>When a web page is loaded, the browser creates a Document Object Model (DOM) of the page.</li>
+            <li>Basically, inside the window object (which is already available), a new object is created (which is named as document). This document object contains the html file as it's elements.</li>
+            <li>To access the HTML code in JS, the HTML is passed as an object called DOM.</li>
+            <li>DOM - model/representation of HTML code.</li>
+            <li>DOM is a tree like structure with nodes: </li>
+            <img src="dom.png" alt="">
+        </ul>
+
+        <h4 class="subheadings">DOM Manipulation: </h4>
+        <ul>
+            <li>Selecting with getElement
+                <ul>
+                    <li>Selecting with id: document.getElementById("idname")</li>
+                    <li>Selecting with class: document.getElementsByClassName("classname")</li>
+                    <li>Selecting with tag: document.getElementsByTagName("tagname")</li>
+                </ul>
+            </li>
+            <li>Query Selectors
+                <ul>
+                    <li>Selecting with id: document.querySelector("#IDname") / document.querySelectorAll("#IDname")</li>
+                    <li>Selecting with class: document.querySelector(".classname") / document.querySelectorAll(".classname")</li>
+                    <li>Selecting with tag: document.querySelector("tagname") / document.querySelectorAll("tagname")</li>
+                </ul>
+            </li>
+            <li>Properties
+                <ul>
+                    <li>tagName: returns tag for element nodes</li>
+                    <li>innerText: returns the text content of the element and all its children</li>
+                    <li>innerHTML: returns the plain text or HTML contents in the element</li>
+                    <li>textContent: returns textual content even for hidden elements</li>
+                </ul>
+            </li>
+        </ul>
+
+        <br>
+        <p>A few practices: </p>
+        <h5>Good Bye</h5>
+        <div class="box">First</div>
+        <div class="box">Second</div>
+        <div class="box">Third</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
