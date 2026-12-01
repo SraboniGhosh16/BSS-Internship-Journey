@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <title>Quote Generator</title>
+</head>
+<body>
+    <div class="quote-container" id="quote-container">
+        <!-- Quote Container -->
+        <div class="quote-text">
+            <i class="fas fa-quote-left"></i>
+            <span id="quote">You can observe a lot just by watching.</span>
+        </div>
+        <!-- Author -->
+        <div class="quote-author">
+            <span id="author">Yogi Berra</span>
+        </div>
+        <!-- Buttons -->
+        <div class="button-container">
+            <button class="twitter-button" id="twitter" title="Tweet This!">
+                <i class="fab fa-twitter"></i>
+            </button>
+            <button id="new-quote">New Quote</button>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
