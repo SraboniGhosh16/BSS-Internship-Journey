@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    <div class="container-1">
+        <h1 class="container-1_heading" id="container-1_heading">
+            3 Musketeers of Web Development
+        </h1>
+        <ul>
+            <li class="container-1_list-item">HTML (the <span>Structure</span>)</li>
+            <li class="container-1_list-item">CSS (the Style)</li>
+            <li class="container-1_list-item">JavaScript (the Logic)</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Window Object
+        </h1>
+        <ul>
+            <li class="list-item">The window object represents an open window in a browser.</li>
+            <li class="list-item">It is browser's object not JavaScript's.</li>
+            <li class="list-item">It is automatically created by browser.</li>
+            <li class="list-item">It is a global object with lots of properties & methods.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            DOM - Document Object Model
+        </h1>
+        <ul>
+            <li class="list-item">When a web page is loaded, the browser creates a Document Object Model (DOM) of the page.</li>
+            <li class="list-item">Basically, inside the window object (which is already available), a new object is created (which is named as document). This document object contains the html file as it's elements.</li>
+            <li class="list-item">To access the HTML code in JS, the HTML is passed as an object called DOM.</li>
+            <li class="list-item">DOM - model/representation of HTML code.</li>
+            <li class="list-item">DOM is a tree like structure with nodes: </li>
+            <img src="dom.png" alt="">
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            DOM Manipulation
+        </h1>
+        <ul>
+            <li class="list-item">Selecting with getElement
+                <ul>
+                    <li class="sub-list-item">Selecting with id: document.getElementById("idname")</li>
+                    <li class="sub-list-item">Selecting with class: document.getElementsByClassName("classname")</li>
+                    <li class="sub-list-item">Selecting with tag: document.getElementsByTagName("tagname")</li>
+                </ul>
+            </li>
+            <li class="list-item">Query Selectors
+                <ul>
+                    <li class="sub-list-item">Selecting with id: document.querySelector("#IDname") / document.querySelectorAll("#IDname")</li>
+                    <li class="sub-list-item">Selecting with class: document.querySelector(".classname") / document.querySelectorAll(".classname")</li>
+                    <li class="sub-list-item">Selecting with tag: document.querySelector("tagname") / document.querySelectorAll("tagname")</li>
+                </ul>
+            </li>
+            <li class="list-item">Properties
+                <ul>
+                    <li class="sub-list-item">tagName: returns tag for element nodes</li>
+                    <li class="sub-list-item">innerText: returns the text content of the element and all its children</li>
+                    <li class="sub-list-item">innerHTML: returns the plain text or HTML contents in the element</li>
+                    <li class="sub-list-item">textContent: returns textual content even for hidden elements</li>
+                </ul>
+            </li>
+            <li class="list-item">Attributes
+                <ul>
+                    <li class="sub-list-item">element.setAttribute('AttributeName', 'value'): sets standard HTML attributes in JS</li>
+                    <li class="sub-list-item">element.removeAttribute('AttributeName', 'value'): removes HTML attributes in JS</li>
+                </ul>
+            </li>
+            <li class="list-item">Classes
+                <ul>
+                    <li class="sub-list-item">element.classList.add('ClassName'): adds certain Class to HTML in JS</li>
+                    <li class="sub-list-item">element.classList.remove('ClassName'): removes Class to HTML in JS</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            DOM Traversal
+        </h1>
+        <ul>
+            <li class="list-item">document.documentElement: returns HTML node</li>
+            <li class="list-item">Parent Node Traversal: element.parentNode/element.parentElement</li>
+            <li class="list-item">Grand-Parent Node Traversal: element.parentNode.parentNode/element.parentElement.parentElement</li>
+            <li class="list-item">Child Node Traversal (with indentations/white spaces)
+                <ul>
+                    <li class="sub-list-item">element.childNodes: returns all child nodes with indentations considered as texts</li>
+                    <li class="sub-list-item">element.firstChild: possibly returns white spaces as texts</li>
+                    <li class="sub-list-item">element.lastChild: possibly returns white spaces as texts</li>
+                    <li class="sub-list-item">element.childNodes[index]: to access specific child node with index number</li>
+                </ul>
+            </li>
+            <li class="list-item">Child Node Traversal (does not consider indentations)
+                <ul>
+                    <li class="sub-list-item">element.children: returns all items inside the element, no indentation</li>
+                    <li class="sub-list-item">element.firstElementChild: returns the first item</li>
+                    <li class="sub-list-item">element.lastElementChild: returns the last item</li>
+                </ul>
+            </li>
+            <li class="list-item">Sibling Node Traversal (considers indentations)
+                <ul>
+                    <li class="sub-list-item">element.previousSibling: returns white space as text/previous item</li>
+                    <li class="sub-list-item">element.nextSibling: returns white space as text/next item</li>
+                </ul>
+            </li>
+            <li class="list-item">Sibling Node Traversal (does not consider indentations)
+                <ul>
+                    <li class="sub-list-item">element.previousElementSibling: returns previous item</li>
+                    <li class="sub-list-item">element.nextElementSibling: returns next item</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Event Listeners
+        </h1>
+        <ul>
+            <li class="list-item">The window object represents an open window in a browser.</li>
+            <li class="list-item">It is browser's object not JavaScript's.</li>
+            <li class="list-item">It is automatically created by browser.</li>
+            <li class="list-item">It is a global object with lots of properties & methods.</li>
+        </ul>
+    </div>
+
+
+    <div class="button-container">
+        <h1 class="container_heading" id="container_heading">
+            Event Listeners Example 1
+        </h1>
+        <ul>
+            <li class="list-item box-1">
+                <h4>Example 1</h4>
+                <button onclick="alert('Hi from the First Button!')">Enter</button>
+            </li>
+            <li class="list-item box-2">
+                <h4>Example 2</h4>
+                <button class="btn-2">Enter</button>
+            </li>
+            <li class="list-item box-3">
+                <h4>Example 3</h4>
+                <button class="btn-3">Enter</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="button-container">
+        <h1 class="container_heading" id="container_heading">
+            Event Listeners Example 2
+        </h1>
+        <button class="show-btn">Show Hidden Text</button>
+        <p class="hidden-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Laudantium cum autem doloremque consequatur, exercitationem dolor cumque repellat esse natus obcaecati nostrum modi sint iusto earum eius magni excepturi aut voluptatum?</p>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Event Propagation (3 Phases)
+        </h1>
+        <ul>
+            <li class="list-item">Event Capturing Phase: Starts from the Outermost Root and Travels down through ancestor elements until is reaches the Target Element. eg, window -> document -> html -> body -> div -> button</li>
+            <li class="list-item">Target Phase: The Event Reaches the Actual element that Triggered the Event. eg, button</li>
+            <li class="list-item">Event Bubbling: Travels Back up from the Target element through its parent ancestors all the way back to the Window. eg, button -> div -> body -> html -> document -> window -> </li>
+            <li class="list-item" style="background-color: yellow;">Capturing vs Bubbling: By default, almost all event listeners in JS execute during bubbling phase. To listen during the parturing  phase, we must pass "true" as the third argument to the addEventListener().</li>
+        </ul>
+    </div>
+
+    <div class="div2">
+        Outer Container (div 2)
+        <div class="div1">
+            Inner Container (div 1)
+            <button class="div1-btn">Click</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Event Delegation
+        </h1>
+        <ul>
+            <li class="list-item">It allows users to append a Single event listener to a parent element that adds it to all of its present AND future descendants that match a selector.</li>
+        </ul>
+    </div>
+
+    <div class="div2">
+        <ul class="coding" id="coding">
+            <li id="HTML">HTML</li>
+            <li id="CSS">CSS</li>
+            <li id="JavaScript">JavaScript</li>
+            <li id="Bootstrap">Bootstrap</li>
+            <li id="React">React</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

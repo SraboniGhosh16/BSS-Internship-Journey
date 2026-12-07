@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Array Functions</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: forEach()
+        </h1>
+        <ul>
+            <li class="list-item">array.forEach(CallBackFunction);</li>
+            <li class="list-item">array.forEach((element) =><br>{ /* code... */ <br>});</li>
+            <li class="list-item">forEach(): Calls a function for each element in the array.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: map()
+        </h1>
+        <ul>
+            <li class="list-item">array.map(CallBackFunction with return);</li>
+            <li class="list-item">array.map((element) =><br>{ /* code... */<br>return /* new element */ <br>});</li>
+            <li class="list-item">map(): Creates a new array with the results of calling a provided function on every element in this array.</li>
+            <li class="list-item">Similar to forEach(), map() just returns a new elements.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: filter()
+        </h1>
+        <ul>
+            <li class="list-item">array.filter(CallBackFunction with returning the truthy element);</li>
+            <li class="list-item">array.filter((element) =><br>{ /* code... */<br>return /* a conditional element */ <br>});</li>
+            <li class="list-item">filter(): A function to execute for each element in the array.</li>
+            <li class="list-item">It should return a truthy value to keep the element in the resulting array and a falsy value otherwise.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: concat()
+        </h1>
+        <ul>
+            <li class="list-item">array1.concat(array2, array3, ... , arrayN);</li>
+            <li class="list-item">concat(): Returns a new array comprised of this array joined with another array (s) and/or value(s).</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: find()
+        </h1>
+        <ul>
+            <li class="list-item">array.find(CallBackFunction with returning the truthy element);</li>
+            <li class="list-item">array.find((element) =><br>{ /* code... */<br>return /* a conditional element */ <br>});</li>
+            <li class="list-item">find(): Returns the first element in the provided array that satisfies the provided testing function. Otherwise, undefined is returned.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: findIndex()
+        </h1>
+        <ul>
+            <li class="list-item">array.findIndex(CallBackFunction with returning the truthy element);</li>
+            <li class="list-item">array.findIndex((element) =><br>{ /* code... */<br>return /* a conditional element */ <br>});</li>
+            <li class="list-item">findIndex(): returns the index of the first element in an array that satisfies the provided testing function. Otherwise, -1 is returned.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: indexOf()
+        </h1>
+        <ul>
+            <li class="list-item">array.indexOf(searchElement)/<br>array.indexOf(searchElement, fromIndex)</li>
+            <li class="list-item">indexOf(): Returns the first index at which a given element can be found in the array, or -1 if it is not present.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: lastIndexOf()
+        </h1>
+        <ul>
+            <li class="list-item">array.lastIndexOf(searchElement)/<br>array.lastIndexOf(searchElement, fromIndex)</li>
+            <li class="list-item">lastIndexOf(): Returns the last index at which a given element can be found in the array, or -1 if it is not present.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: some()
+        </h1>
+        <ul>
+            <li class="list-item">array.some(CallBackFunction with returning condition (true/false));</li>
+            <li class="list-item">array.some((element) =><br>{ /* code... */<br>return /* a conditiona, true/false */ <br>});</li>
+            <li class="list-item">some(): Returns true if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns false.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: every()
+        </h1>
+        <ul>
+            <li class="list-item">array.every(CallBackFunction with returning condition (true/false));</li>
+            <li class="list-item">array.every((element) =><br>{ /* code... */<br>return /* a conditiona, true/false */ <br>});</li>
+            <li class="list-item">every(): Returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: inlcudes()
+        </h1>
+        <ul>
+            <li class="list-item">array.inlcudes(searchElement)/<br>array.inlcudes(searchElement, fromIndex)</li>
+            <li class="list-item">inlcudes(): Determines whether an array includes a certain value among its entries, returning true or false as appropriate.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: push()
+        </h1>
+        <ul>
+            <li class="list-item">array.push("element", "element2", ... "elementN")</li>
+            <li class="list-item">push(): Adds one or more elements to the end of an array and returns the new length of the array.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: unshift()
+        </h1>
+        <ul>
+            <li class="list-item">array.unshift("element", "element2", ... "elementN")</li>
+            <li class="list-item">unshift(): Adds one or more elements to the front of an array and returns the new length of the array.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: pop()
+        </h1>
+        <ul>
+            <li class="list-item">array.pop()</li>
+            <li class="list-item">pop(): Removes the last element from an array and returns that element.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: shift()
+        </h1>
+        <ul>
+            <li class="list-item">array.shift()</li>
+            <li class="list-item">shift(): Removes the first element from an array and returns that element.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: toString()
+        </h1>
+        <ul>
+            <li class="list-item">array.toString()</li>
+            <li class="list-item">toString(): Returns a string representing the array and its elements, but Separated by comma.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: join()
+        </h1>
+        <ul>
+            <li class="list-item">array.join()/<br>array.join(' ')/<br>array.join(' + ')...</li>
+            <li class="list-item">join(): Returns a string representing the array and its elements.</li>
+            <li class="list-item">Here, the separator can be customized.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: fill()
+        </h1>
+        <ul>
+            <li class="list-item">array.fill(element)/<br>array.fill(element, fromIndex)/<br>array.fill(element, fromIndex, endIndex)</li>
+            <li class="list-item">fill(): Changes all elements within a range of indices in an array to a static value.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: copyWithin()
+        </h1>
+        <ul>
+            <li class="list-item">array.copyWithin(targetElement)/<br>array.copyWithin(targetElement, fromIndex)/<br>array.copyWithin(targetElement, fromIndex, endIndex)</li>
+            <li class="list-item">copyWithin(): Shallow copies part of this array to another location in the same array and returns this array without modifying its length.</li>
+            <li class="list-item">The default value of fromIndex is 0 and endIndex is n (length of the array), if not specified. So, copyWithin(2) means the first 2 elements stays the same, from the 2nd index all the element of the main array (from start to end) is copied, but does not exceed the length.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: slice()
+        </h1>
+        <ul>
+            <li class="list-item">array.slice()/<br>array.slice(fromIndex)/<br>array.slice(fromIndex, endIndex)</li>
+            <li class="list-item">slice(): Extracts a section of an array and returns a new array.</li>
+            <li class="list-item">The default value of fromIndex is 0 and endIndex is n (length of the array), if not specified.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: splice()
+        </h1>
+        <ul>
+            <li class="list-item">array.splice(fromIndex)/<br>array.splice(fromIndex, deleteCount)/<br>array.splice(fromIndex, deleteCount, item)/<br>array.splice(fromIndex, deleteCount, item1, item2, ... , itemN)</li>
+            <li class="list-item">splice(): Changes the contents of an array by removing or replacing existing elements and/or adding new elements in place.</li>
+            <li class="list-item">It returns an array containing the deleted elements.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: sort()
+        </h1>
+        <ul>
+            <li class="list-item">array.sort()</li>
+            <li class="list-item">sort(): Sorts the elements of an array.</li>
+            <li class="list-item">The default sort order is ascending, built upon converting the elements into strings. So, numeric sort is not efficient.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: reverse()
+        </h1>
+        <ul>
+            <li class="list-item">array.reverse()</li>
+            <li class="list-item">reverse(): Reverses the order of the elements of an array. The first becomes the last and the last becomes the first.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: Array.from()
+        </h1>
+        <ul>
+            <li class="list-item">Array.from(items)/<br>Array.from(items, mapFunction)</li>
+            <li class="list-item">Array.form(): static method creates a new, shallow-copied Array instance from an iterable or array-like object.</li>
+            <li class="list-item">If provided, every value to be added to the array is first passed through this function, and mapFn's return value is added to the array instead.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: isArray()
+        </h1>
+        <ul>
+            <li class="list-item">array.isArray()</li>
+            <li class="list-item">isArray(): static method determines whether the passed value is an Array.</li>
+            <li class="list-item">Returns true if value is an Array; otherwise, false.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: entries()
+        </h1>
+        <ul>
+            <li class="list-item">array.entries()</li>
+            <li class="list-item">entries(): Returns a new array iterator object that contains the key/value pairs for each index in the array.</li>
+            <li class="list-item">Can be iterated with index & element; or using a for-of loop.</li>
+            <li class="list-item">Returns both index and value for each entry as an array. eg, [1, 'b'].</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: keys()
+        </h1>
+        <ul>
+            <li class="list-item">array.keys()</li>
+            <li class="list-item">keys(): Returns a new array iterator object that contains the keys for each index in the array.</li>
+            <li class="list-item">Can be iterated using a for-of loop.</li>
+            <li class="list-item">Returns only the index number for each entry. eg, 1.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: values()
+        </h1>
+        <ul>
+            <li class="list-item">array.values()</li>
+            <li class="list-item">values(): Returns a new array iterator object that iterates the value of each item in the array.</li>
+            <li class="list-item">Can be iterated using a for-of loop.</li>
+            <li class="list-item">Returns only the value for each entries. eg, 'b'.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: reduce()
+        </h1>
+        <ul>
+            <li class="list-item">array.reduce(callBackFunction)/<br>array.reduce(callBackFunction, initialValue)</li>
+            <li class="list-item">reduce(): Apply a function simultaneously against two values of the array (from left-to-right) as to reduce it to a single value.</li>
+            <li class="list-item">Returns the value that results from running the "reducer" callback function to completion over the entire array.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: reduceRight()
+        </h1>
+        <ul>
+            <li class="list-item">array.reduceRight(callBackFunction)/<br>array.reduceRight(callBackFunction, initialValue)</li>
+            <li class="list-item">reduceRight(): Apply a function simultaneously against two values of the array (from right-to-left) as to reduce it to a single value.</li>
+            <li class="list-item">Returns the value that results from running the "reducer" callback function to completion over the entire array.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: flat()
+        </h1>
+        <ul>
+            <li class="list-item">array.flat()/<br>array.flat(depth)</li>
+            <li class="list-item">flat(): To flatten the array. Converts a 3D (or n Dimensional) array to a 2D/1D (or n-1 Dimensional) array based on the depth value.</li>
+            <li class="list-item">The depth level specifying how deep a nested array structure should be flattened. Defaults to 1.</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <h1 class="container_heading" id="container_heading">
+            Array Function: flatMap()
+        </h1>
+        <ul>
+            <li class="list-item">array.flatMap(callBackFunction)</li>
+            <li class="list-item">flatMap(): To get a new array after flattening the array.</li>
+            <li class="list-item">The flatMap() method is identical to map(callbackFn) followed by flat(1) — for each element, it produces an array of new elements, and concatenates the resulting arrays together to form a new array.</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
