@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .green-bg {
+            background-color: green;
+            color: white;
+        }
+        .visible {
+            display: block;
+        }
+        .invisible {
+            display: none;
+        }
+    </style>
+    
+    <script src="app.js" defer></script> <!-- JS runs after all HTML contents are parsed -->
+    <title>Module 7: DOM</title>
+</head>
+<body>
+    <header>
+        <h1 id="main-title">Dive into the DOM!</h1>
+    </header>
+
+    <section class="green-bg visible">
+    <p id="welcome-text" class="text-default">Welcome</p>
+    </section>
+    <ul>
+        <li>Item 1</li>
+        <li class="list-item">Item 2</li>
+        <li class="list-item">Item 3</li>
+    </ul>
+
+    <input id='input-1' class='input-default' value='Enter Text..'>
+    
+    <button>Toggle Visibility</button>
+</body>
+</html>
