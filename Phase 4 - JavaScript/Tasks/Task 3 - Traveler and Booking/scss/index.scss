@@ -1,0 +1,174 @@
+/* Register OpenType font */
+@font-face {
+  font-family: "SF Pro";
+  src: url("../webfonts/SFPRODISPLAYREGULAR.OTF") format("opentype");
+  font-weight: 400;
+  /* font-style: normal;
+  font-display: swap; */
+}
+
+body {
+  font-family: "SF Pro", serif;
+}
+
+.small-text {
+  font-size: 14px;
+}
+
+.custom-font {
+  font-family: "SF Pro", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #1B1F2D;
+}
+
+.xl-text {
+  font-size: 48px;
+}
+
+.custom-weight-color {
+  font-weight: 600;
+  color: #181818 ;
+}
+
+.navbar {
+  transition: all 0.5s ease-in-out;
+}
+
+.navbar-buttons-container {
+  display: flex;
+}
+
+.navbar-buttons-container-inside {
+  display: none;
+}
+
+.header-image {
+  border-radius: 10px;
+  filter: brightness(70%);
+  object-fit: cover;
+  object-position: 50% 30%;
+  height: 500px;
+  width: 100%;
+}
+
+.city-card-img {
+  height: 280px;
+}
+
+.card-img-overlay {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+  z-index: 3;
+}
+
+.download-image {
+  height: 280px;
+  object-fit: cover;
+  transform: rotate(180deg);
+  position: relative;
+}
+
+.download-app-img {
+  position: absolute;
+  width: 720px;
+  height: 515px;
+  transform: rotate(-15deg);
+  top: -33%;
+  left: 40%;
+  z-index: 3;
+}
+
+
+
+/* Media Quaries */
+@media (max-width: 1024px) {
+  .header-search {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  .download-app-img {
+    left: 30%;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content .card-title {
+    font-size: 28px !important;
+  }
+  .header-search {
+    margin-top: -60px !important;
+  }
+
+  .container-subheading {
+    width: 80% !important;
+  }
+
+  .download-app-img {
+    left: 20%;
+  }
+}
+
+@media (max-width: 700px) {
+  .download-content .card-img-overlay {
+    padding: 1.5rem !important;
+  }
+  .download-content .card-img-overlay .card-title {
+    font-size: 16px !important;
+  }
+  .download-content .card-img-overlay button {
+    padding: 0.7rem !important;
+    font-size: 14px !important;
+  }
+  .download-app-img {
+    left: 5%;
+  }
+}
+
+@media (max-width: 426px) {
+  .navbar-buttons-container {
+    display: none;
+  }
+  .navbar-buttons-container-inside {
+    display: grid;
+  }
+
+  .header-content .card-title {
+    font-size: 24px !important;
+  }
+  .header-content .card-text {
+    font-size: 16px !important;
+  }
+  .header-search {
+    margin-top: -120px !important;
+  }
+
+  .alert-text {
+    font-size: 14px !important;
+  }
+
+  .container-subheading {
+    width: 90% !important;
+  }
+
+  .copyright-text p {
+    padding-left: 55% !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .header-content .card-title {
+    font-size: 20px !important;
+  }
+  .header-content .card-text {
+    font-size: 14px !important;
+  }
+
+  .download-app-img {
+    left: -15%;
+  }
+
+  .copyright-text p {
+    padding-left: 45% !important;
+  }
+}

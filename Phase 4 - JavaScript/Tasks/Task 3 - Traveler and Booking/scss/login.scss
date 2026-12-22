@@ -1,0 +1,65 @@
+/* Register OpenType font */
+@font-face {
+  font-family: "SF Pro";
+  src: url("../webfonts/SFPRODISPLAYREGULAR.OTF") format("opentype");
+  font-weight: 400;
+  /* font-style: normal;
+  font-display: swap; */
+}
+
+body {
+  font-family: "SF Pro", serif;
+}
+
+.small-text {
+  font-size: 14px;
+}
+
+.custom-font {
+  font-family: "SF Pro", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #1B1F2D;
+}
+
+.xl-text {
+  font-size: 48px;
+}
+
+.custom-weight-color {
+  font-weight: 600;
+  color: #181818 ;
+}
+
+.navbar {
+  transition: all 0.5s ease-in-out;
+}
+
+.options-container {
+    position: relative;
+}
+.options-container p {
+    color: #4F4F4F;
+    background-color: #ffffff;
+    padding: 3px 16px;
+    position: absolute;
+    top: 20%;
+}
+
+.welcome-card-images {
+    position: relative;
+}
+
+.welcome-frame-1 {
+    position: absolute;
+    height: 190px;
+    top: 5%;
+    left: 18%;
+    z-index: 3;
+}
+.welcome-frame-2 {
+    position: absolute;
+    height: 195px;
+    top: 3%;
+    left: 42%;
+}

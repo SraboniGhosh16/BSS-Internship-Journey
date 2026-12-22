@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
+    <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/font-awesome.css" />
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/index.css" />
+
+    <script src="js/index.js" defer></script>
+    <link rel="icon" href="images/icon.png">
+    <title>my Dream Place</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top">
+      <div class="container">
+        <!-- Hamburger Menu Icon -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Brand Name -->
+        <a href="index.html" class="navbar-brand d-flex gap-2 justify-content-center align-items-center text-center">
+          <img src="images/icon.png" alt="icon" style="height: 24px; width: 24px;">
+          <h2 class="custom-font mb-0" style="text-align: start;">my Dream Place</h2>
+        </a>
+
+        <!-- Register and Sign in buttons -->
+        <div id="loggedout-buttons" class="navbar-buttons-container gap-4 align-items-center justify-content-center order-lg-3">
+          <a href="login.html#register-page" class="btn btn-outline-primary" id="register-button" style="padding: 10px 18px;">Register</a>
+          <a href="login.html#signin-page" class="btn btn-primary" id="signin-button" style="padding: 10px 18px;">Sign In</a>
+        </div>
+
+        <!-- Notification and User buttons -->
+        <div id="loggedin-buttons" class="navbar-buttons-container gap-4 align-items-center justify-content-center order-lg-3">
+          <a href="#" class="btn" style="padding: 10px 10px;">
+            <img src="images/notification.png" alt="">
+          </a>
+          <div class="btn-group">
+            <a href="#" role="button" data-bs-toggle="dropdown">
+              <img src="images/user-image.png" class="rounded-circle" style="width: 44px; height: 44px; object-fit: cover;" alt="">
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end border-0" style="width: 300px;">
+              <li class="ps-3 py-3 mt-2" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                  <img src="images/user-square.png" class="img-fluid" alt="">
+                  <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Manage account</p>
+                </a>
+              </li>
+
+              <li class="ps-3 py-3" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                  <img src="images/plane.png" class="img-fluid" alt="">
+                  <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">My trips</p>
+                </a>
+              </li>
+
+              <li class="ps-3 py-3" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                  <img src="images/wallet.png" class="img-fluid" alt="">
+                  <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Reward and wallet</p>
+                </a>
+              </li>
+
+              <li class="ps-3 py-3">
+                <a href="" id="signout" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                  <img src="images/logout.png" class="img-fluid" alt="">
+                  <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Sign out</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Navbar Menu Items -->
+        <div class="collapse navbar-collapse order-lg-2" id="navbarNavDropdown">
+          <ul class="navbar-nav gap-lg-3 mx-auto mx-xl-5 justify-content-center align-items-center" style="width: 100%;">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link fs-6" style="color: #333333;">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#discover" class="nav-link fs-6" style="color: #333333;">Discover</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#activities" class="nav-link fs-6" style="color: #333333;">Activities</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#about" class="nav-link fs-6" style="color: #333333;">About</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#contact" class="nav-link fs-6" style="color: #333333;">Contact</a>
+            </li>
+          </ul>
+
+          <hr>
+          <!-- Register and Sign in buttons -->
+          <div id="loggedout-buttons-inside" class="navbar-buttons-container-inside py-2 gap-3 align-items-center justify-content-center">
+            <button class="btn btn-outline-primary" id="register-button" style="padding: 10px 18px;">Register</button>
+            <button class="btn btn-primary" id="signin-button" style="padding: 10px 18px;">Sign In</button>
+          </div>
+
+          <!-- Notification and User buttons -->
+          <div id="loggedin-buttons-inside" class="navbar-buttons-container-inside gap-4 align-items-center justify-content-center order-lg-3">
+            <a href="#" class="btn" style="padding: 10px 10px;">
+              <img src="images/notification.png" alt="">
+            </a>
+            <div class="btn-group">
+              <a href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static">
+                <img src="images/user-image.png" class="rounded-circle" style="width: 44px; height: 44px; object-fit: cover;" alt="">
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-center border-0" style="width: 200px;">
+                <li class="ps-3 py-3 mt-2" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                  <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                    <img src="images/user-square.png" class="img-fluid" alt="">
+                    <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Manage account</p>
+                  </a>
+                </li>
+
+                <li class="ps-3 py-3" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                  <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                    <img src="images/plane.png" class="img-fluid" alt="">
+                    <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">My trips</p>
+                  </a>
+                </li>
+
+                <li class="ps-3 py-3" style="border-bottom: 1px solid rgb(226, 226, 226);">
+                  <a href="" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                    <img src="images/wallet.png" class="img-fluid" alt="">
+                    <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Reward and wallet</p>
+                  </a>
+                </li>
+
+                <li class="ps-3 py-3">
+                  <a href="" id="signout-inside" class="downdown-item text-decoration-none d-flex justify-content-start gap-2">
+                    <img src="images/logout.png" class="img-fluid" alt="">
+                    <p class="mb-0" style="font-size: 15px; color: #4F4F4F;">Sign out</p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header pb-5">
+      <div class="container">
+        <!-- Header Main Content -->
+        <div class="header-content">
+          <div class="card border-0">
+            <img src="images/home.jpg" class="card-img header-image" alt="home">
+            <div class="card-img-overlay d-flex flex-column gap-2 justify-content-center align-items-center">
+              <p class="card-title fs-2 fw-bold text-white">Enjoy Your Dream Vacation</p>
+              <p class="card-text fs-5 text-white text-center" style="width: 50%;">Plan and book our perfect trip with expert advice, travel tips, destination information and inspiration from us</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Inputs with negative margin -->
+        <div class="header-search mx-7 rounded-4 p-3 bg-white shadow position-relative" style="margin-top: -35px; z-index: 3;">
+          <form class="row g-2 align-items-center" action="">
+            <!-- Location Input -->
+            <div class="col-lg-3 col-md-4 col-sm-4">
+              <div class="input-group rounded-2 px-2 py-1" style="background-color: #F2F2F2;">
+                <span class="input-group-text bg-transparent border-0 pe-0">
+                  <img src="images/location.png" alt="location">
+                </span>
+                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Where are you going?">
+              </div>
+            </div>
+            <!-- Check-in Date Input -->
+            <div class="col-lg-3 col-md-4 col-sm-4">
+              <div class="input-group rounded-2 px-2 py-1" style="background-color: #F2F2F2;">
+                <span class="input-group-text bg-transparent border-0 pe-0">
+                  <img src="images/calendar.png" alt="calender">
+                </span>
+                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Check in date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+              </div>
+            </div>
+            <!-- Check-out Date Input -->
+            <div class="col-lg-3 col-md-4 col-sm-4">
+              <div class="input-group rounded-2 px-2 py-1" style="background-color: #F2F2F2;">
+                <span class="input-group-text bg-transparent border-0 pe-0">
+                  <img src="images/calendar.png" alt="calender">
+                </span>
+                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Check out date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+              </div>
+            </div>
+            <!-- Guests Input -->
+            <div class="col-lg-2 col-md-6 col-sm-4">
+              <div class="input-group rounded-2 px-2 py-1" style="background-color: #F2F2F2;">
+                <span class="input-group-text bg-transparent border-0 pe-0">
+                  <img src="images/user.png" alt="guests">
+                </span>
+                <input type="number" class="form-control bg-transparent border-0 small-text" placeholder="Guests">
+              </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="col-lg-1 col-md-6 col-sm-4 d-grid">
+              <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Alert -->
+    <section class="alert">
+      <div class="container">
+        <div class="alert d-flex align-items-center gap-3 px-4" role="alert" style="background-color: #FCEFCA;">
+          <img src="images/danger.png" alt="">
+      
+            <p class="alert-text fs-6 mb-0">
+              Check the latest COVID-19 restrictions before you travel.
+              <a href="">Learn more</a>
+            </p>    
+        </div>
+      </div>
+    </section>
+  
+
+
+    <!-- Discover Dream Vacation -->
+    <section id="discover" class="discover my-5">
+      <div class="container">
+        <div class="discover-heading">
+          <p class="container-heading custom-weight-color fs-3">
+            Enjoy your dream vacation
+          </p>
+          <p class="container-subheading fs-6" style="color: #333333; width: 50%;">
+            Plan and book our perfect trip with expert advice, travel tips, destination information and  inspiration from us
+          </p>
+        </div>
+
+        <div class="overflow-auto" style="scrollbar-width: none;">
+        <div class="row my-2 flex-nowrap g-3">
+          <!-- Column 1 for Card 1 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/australia.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 220px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Australia</p>
+                <p class="card-text small-text" style="color: #181818;">2246 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 2 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/japan.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 220px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Japan</p>
+                <p class="card-text small-text" style="color: #181818;">1278 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 3 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/newzealand.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 220px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">New Zealand</p>
+                <p class="card-text small-text" style="color: #181818;">480 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 4 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/greece.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 220px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Greece</p>
+                <p class="card-text small-text" style="color: #181818;">320 properties</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Activities/Inspiration for Next Trip -->
+    <section id="activities" class="activities my-5">
+      <div class="container">
+        <div class="activities-heading">
+          <p class="container-heading custom-weight-color fs-3">
+            Get inspiration for your next trip
+          </p>
+        </div>
+
+        <div class="overflow-auto" style="scrollbar-width: none;">
+        <div class="row my-2 flex-nowrap g-3">
+          <!-- Column 1 for Card 1 -->
+          <div class="col-sm-4 col-12 card-container">
+            <div class="card">
+              <img src="images/city1.jpg" class="card-img city-card-img" alt="">
+              <div class="card-img-overlay d-flex flex-column justify-content-end align-items-start">
+                <p class="card-title fs-5 fw-semibold text-white">Sydeny’s 10 most fashionable 5 star hotels</p>
+                <p class="card-text fs-6 text-white me-3">Browse the fastest growing tourism sector in the heart of Australia tourism capital ....</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 2 -->
+          <div class="col-sm-4 col-12 card-container">
+            <div class="card">
+              <img src="images/city2.jpg" class="card-img city-card-img" alt="">
+              <div class="card-img-overlay d-flex flex-column justify-content-end align-items-start">
+                <p class="card-title fs-5 fw-semibold text-white">Top cities for Vegan Travellers</p>
+                <p class="card-text fs-6 text-white me-3">Top sites where you do not have to worry about being a vegan. Our tourist guide is here...</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 3 -->
+          <div class="col-sm-4 col-12 card-container">
+            <div class="card">
+              <img src="images/city3.jpg" class="card-img city-card-img" alt="">
+              <div class="card-img-overlay d-flex flex-column justify-content-end align-items-start">
+                <p class="card-title fs-5 fw-semibold text-white">World’s top destinations during and post covid timeline</p>
+                <p class="card-text fs-6 text-white me-3">Pandemic is still intact and will be here for a longer time. Here’s where your next destination...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Popular Hotels -->
+    <section id="popularhotels" class="popularhotels my-5">
+      <div class="container">
+        <div class="popularhotels-heading">
+          <p class="container-heading custom-weight-color fs-3">
+            Popular hotels
+          </p>
+        </div>
+
+        <div class="overflow-auto" style="scrollbar-width: none;">
+        <div class="row my-2 flex-nowrap g-3">
+          <!-- Column 1 for Card 1 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/popularhotel1.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 300px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Lakeside Motel Warefront</p>
+                <p class="card-text small-text" style="color: #181818;">2246 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 2 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/popularhotel2.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 300px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Recce Graham resort</p>
+                <p class="card-text small-text" style="color: #181818;">1278 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 3 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/popularhotel3.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 300px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Fireside Dinners</p>
+                <p class="card-text small-text" style="color: #181818;">480 properties</p>
+              </div>
+            </div>
+          </div>
+          <!-- Column 1 for Card 4 -->
+          <div class="col-lg-3 col-sm-6 col-12 card-container">
+            <div class="card border-0">
+              <div class="card-image">
+                <img src="images/popularhotel4.jpg" alt="" class="card-img-top rounded-4 img-fluid" style="height: 300px;">
+              </div>
+              <div class="card-body px-0">
+                <p class="card-title custom-weight-color fs-5">Oculous Inn Stay</p>
+                <p class="card-text small-text" style="color: #181818;">320 properties</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Download App -->
+    <section class="download py-2" id="download">
+      <div class="container">
+        <div class="card download-content overflow-hidden">
+          <img src="images/downloadBackground.jpg" class="card-img download-image" alt="home">
+          <div class="card-img-overlay d-flex flex-column gap-2 justify-content-center align-items-start px-5">
+            <p class="card-title fs-3 fw-semibold text-white" style="width: 50%;">Download the mobile application for bonus coupons and travel codes</p>
+            <button class="btn btn-primary p-3">Download mobile app</button>
+          </div>
+          <img src="images/downloadApp.png" class="download-app-img" alt="">
+        </div>
+      </div>
+    </section>
+   
+    
+	
+    
+    <!-- Footer -->
+    <footer id="about" class="footer pt-5">
+      <div class="container">
+        <!-- Footer Heading -->
+        <div class="footer-heading mb-5">
+          <p class="Fcontainer-heading custom-weight-color fs-3 text-center">
+            Explore the world with My Dream place
+          </p>
+          <p class="Fcontainer-subheading fs-6 text-center">
+            <a href="index.html#discover">Discover new places and experiences</a>
+          </p>
+        </div>
+        <!-- Footer Content -->
+        <div class="row py-3 gy-4">
+          <!-- for company details -->
+          <div class="col-md-2 d-flex flex-column justify-content-space-between gap-2">
+            <a href="index.html" class="navbar-brand d-flex gap-2 justify-content-start align-items-start text-center">
+              <img src="images/icon.png" alt="icon" style="height: 24px; width: 24px;">
+              <h2 class="custom-font mb-0" style="text-align: start;">my Dream Place</h2>
+            </a>
+            <p class="small-text" style="color: #4F4F4F; margin-left: 33px;">Your next goto companion for travel</p>
+          </div>
+
+          <!-- for other links -->
+          <div class="col-md-9 offset-md-1">
+            <div class="row">
+              <!-- Company Column -->
+              <div class="col-md-3 col-6">
+                <h2 class="fs-6 text-black mb-4" style="letter-spacing: 2%;">Company</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                  <li>
+                    <a href="index.html#about" class="text-decoration-none text-black" style="opacity: 60%;">About</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Jobs</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Newsroom</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Advertising</a>
+                  </li>
+                  <li>
+                    <a href="index.html#download" class="text-decoration-none text-black" style="opacity: 60%;">Contact us</a>
+                  </li>
+                </ul>
+              </div>
+              <!-- Explore Column -->
+              <div class="col-md-3 col-6">
+                <h2 class="fs-6 text-black mb-4" style="letter-spacing: 2%;">Explore</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">Australia</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">New Zealand</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">United States America (USA)</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">Greece</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">Maldives</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" class="text-decoration-none text-black" style="opacity: 60%;">Singapore</a>
+                  </li>
+                  <li>
+                    <a href="index.html#discover" style="opacity: 60%;">See more</a>
+                  </li>
+                </ul>
+              </div>
+              <!-- Terms and Policies Column -->
+              <div class="col-md-3 col-6">
+                <h2 class="fs-6 text-black mb-4" style="letter-spacing: 2%;">Terms and Policies</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Privacy Policy</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Terms of use</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Acessibility</a>
+                  </li>
+                  <li>
+                    <a href="index.html#download" class="text-decoration-none text-black" style="opacity: 60%;">Reward system policy</a>
+                  </li>
+                </ul>
+              </div>
+              <!-- Help Column -->
+              <div class="col-md-3 col-6">
+                <h2 class="fs-6 text-black mb-4" style="letter-spacing: 2%;">Help</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Support</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Cancel your bookings</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Use Coupon</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">Refund Policies</a>
+                  </li>
+                  <li>
+                    <a href="#" class="text-decoration-none text-black" style="opacity: 60%;">International Travel Documents</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="row py-3 copyright-text" style="background-color: #EBEBEB;">
+        <p class="small-text m-0" style="color: #4F4F4F; padding-left: 75%;">
+          <span class="fs-6">&copy;</span> my Dream Place 2022
+        </p>
+      </div>
+    </footer>
+
+
+
+	<script src="js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
