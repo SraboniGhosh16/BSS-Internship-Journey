@@ -16,7 +16,7 @@
   </head>
   <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-white sticky-top">
+    <nav class="navbar navbar-expand-lg bg-white sticky-top py-3">
       <div class="container">
         <!-- Hamburger Menu Icon -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
@@ -167,14 +167,14 @@
 
         <!-- Search Inputs with negative margin -->
         <div class="header-search mx-7 rounded-4 p-3 bg-white shadow position-relative" style="margin-top: -35px; z-index: 3;">
-          <form class="row g-2 align-items-center" action="">
+          <form class="row g-2 align-items-center" id="search-form" action="search.html" method="get">
             <!-- Location Input -->
             <div class="col-lg-3 col-md-4 col-sm-4">
               <div class="input-group rounded-2 px-2 py-1" style="background-color: #F2F2F2;">
                 <span class="input-group-text bg-transparent border-0 pe-0">
                   <img src="images/location.png" alt="location">
                 </span>
-                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Where are you going?">
+                <input type="text" class="form-control bg-transparent border-0 small-text" name="location" id="locationInput" placeholder="Where are you going?">
               </div>
             </div>
             <!-- Check-in Date Input -->
@@ -183,7 +183,7 @@
                 <span class="input-group-text bg-transparent border-0 pe-0">
                   <img src="images/calendar.png" alt="calender">
                 </span>
-                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Check in date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                <input type="text" class="form-control bg-transparent border-0 small-text" name="checkin" id="checkinDate" placeholder="Check in date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
               </div>
             </div>
             <!-- Check-out Date Input -->
@@ -192,7 +192,7 @@
                 <span class="input-group-text bg-transparent border-0 pe-0">
                   <img src="images/calendar.png" alt="calender">
                 </span>
-                <input type="text" class="form-control bg-transparent border-0 small-text" placeholder="Check out date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                <input type="text" class="form-control bg-transparent border-0 small-text" name="checkout" id="checkoutDate" placeholder="Check out date" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
               </div>
             </div>
             <!-- Guests Input -->
@@ -201,7 +201,7 @@
                 <span class="input-group-text bg-transparent border-0 pe-0">
                   <img src="images/user.png" alt="guests">
                 </span>
-                <input type="number" class="form-control bg-transparent border-0 small-text" placeholder="Guests">
+                <input type="number" class="form-control bg-transparent border-0 small-text" name="guests" id="guestsInput" placeholder="Guests">
               </div>
             </div>
 

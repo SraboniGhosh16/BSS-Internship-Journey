@@ -4,9 +4,9 @@ function userScroll() {
 
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
-            navbar.classList.add('bg-white');
+            navbar.classList.add('bg-customize');
         } else {
-            navbar.classList.remove('bg-white');
+            navbar.classList.remove('bg-customize');
         }
     });
 }
@@ -48,3 +48,26 @@ function signOut(event) {
 
 document.getElementById('signout').addEventListener('click', signOut);
 document.getElementById('signout-inside').addEventListener('click', signOut);
+
+
+
+// store the user input to session storage to pass those to the search page
+const searchButton = document.getElementById('search-form');
+
+function getFormInput(event) {
+    event.preventDefault();
+
+    console.log('idjk');
+    const searchInputs = {
+        location: document.getElementById('locationInput').value.trim(),
+        checkin: document.getElementById('checkinDate').value,
+        checkout: document.getElementById('checkoutDate').value,
+        guests: document.getElementById('guestsInput').value
+    }
+
+    sessionStorage.setItem('searchInputs', JSON.stringify(searchInputs));
+
+    window.location.href = 'search.html';
+}
+
+searchButton.addEventListener('submit', getFormInput);
