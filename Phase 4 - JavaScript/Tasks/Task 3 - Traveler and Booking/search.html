@@ -212,7 +212,7 @@
     <!-- Search and Search Results -->
     <section class="search-options">
         <div class="container">
-            <div class="row">
+            <div class="row gy-3">
                 <!-- Search for Hotels -->
                 <div class="col-lg-3 col-12">
                     <div class="card border-0" style="height: 119px; background-color: rgba(242, 242, 242, 1);">
@@ -230,7 +230,9 @@
 
                 <!-- Options and Sorting -->
                 <div class="col-lg-9 col-12">
-                    <p class="custom-weight-color fs-4">Melbourne : 2,582 search results found</p>
+                    <p class="custom-weight-color fs-4">
+                      <span id="search-result-location">Melbourne</span> : <span id="search-result-count">2,582</span> search results found
+                    </p>
 
                     <div class="pagination-sort d-flex justify-content-between align-items-center">
                         <nav class="pagination-div" aria-label="Search Options">
@@ -406,10 +408,10 @@
                 </div>
 
                 <!-- Hotels Search Results Section -->
-                <div class="col-lg-9 col-12 hotel-results-and-more">
+                <div class="col-lg-9 col-12 hotel-results-and-more" id="hotel-results-and-more">
                     <div class="hotel-results" id="hotel-results">
                     <!-- Hotel Results Card 1 -->
-                    <div class="card hotel-card my-4">
+                    <!-- <div class="card hotel-card my-4">
                     <div class="d-flex flex-column flex-md-row">
                         <div class="card-image mx-3 my-md-auto mt-3 d-flex justify-content-center">
                             <img src="images/hotel-1.png" class="img-fluid rounded-2" style="height: 200px; width: 285px;" alt="">
@@ -457,14 +459,18 @@
                             
                         </div>
                     </div>
-                    </div>
+                    </div> -->
                     </div>
 
                     <!-- Load More Button -->
-                    <div class="load-more-button d-flex my-5 justify-content-center">
+                    <div class="load-more-button d-flex my-5 justify-content-center" id="load-more-button">
                         <button class="btn load-more">Load more results</button>
                     </div>
 
+                    <!-- No Results Found -->
+                    <div class="no-results-found d-flex my-6 justify-content-center" id="no-results-found">
+                      <p class="fs-3 fw-bold" style="letter-spacing: 2px;">--- No Hotels Found ---</p>
+                    </div>
                 </div>
             </div>
         </div>

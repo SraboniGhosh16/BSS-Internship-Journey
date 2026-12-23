@@ -137,6 +137,10 @@ activitiesCardBody.innerHTML = activitiesCardBodyHTML;
 
 // dynamically inserting the hotel details to the hotel-results
 const hotelResultsBody = document.getElementById('hotel-results');
+const hotelLoadMore = document.getElementById('load-more-button');
+const hotelNoResultsBody = document.getElementById('no-results-found');
+
+
 const hotels = [
     {
         name: 'Lakeside Motel Warefront',
@@ -181,7 +185,7 @@ const hotels = [
         discountPrice: '$320', newPrice: '$300'}
 ];
 
-function showHotelDetails(hotel) {
+function hotelHTML(hotel) {
     const hotelDetailsHTML = `
                 <div class="card hotel-card my-4">
                     <div class="d-flex flex-column flex-md-row">
@@ -240,44 +244,27 @@ function showHotelDetails(hotel) {
     return hotelDetailsHTML;
 }
 
-let hotelResultsBodyHTML = '';   // to append the whole html here, then add this to DOM
-hotels.forEach(hotel => {
-    hotelResultsBodyHTML += showHotelDetails(hotel);
-});
-// console.log(hotelResultsBodyHTML);
-hotelResultsBody.innerHTML = hotelResultsBodyHTML;
+function showAllHotels() {
+    const hotelResultsBody = document.getElementById('hotel-results');
+    let hotelResultsBodyHTML = '';   // to append the whole html here, then add this to DOM
+
+    hotels.forEach(hotel => {
+        hotelResultsBodyHTML += hotelHTML(hotel);
+    });
+
+    hotelResultsBody.innerHTML = hotelResultsBodyHTML;
+
+    hotelResultsBody.classList.remove('d-none');
+    hotelLoadMore.classList.remove('d-none');
+    hotelNoResultsBody.classList.add('d-none');
+}
+
+showAllHotels();
 
 
 
 
 // ---------- LISTENING TO SOME EVENTS ----------
-// Search by Property Name Button
-const searchHotelButton = document.getElementById('search-hotel-button');
-
-function searchHotel() {
-    const hotelNameSearch = document.getElementById('input-hotel-name').value.trim().toLowerCase();
-
-    // console.log('inside function');
-    let hotelNameSearchHTML = '';
-
-    if (hotelNameSearch) {
-        hotels.forEach(hotel => {
-            const hotelName = hotel.name.toLowerCase();
-            if (hotelName.includes(hotelNameSearch)) {
-                hotelNameSearchHTML += showHotelDetails(hotel);
-                console.log(hotelNameSearch);
-                // console.log(hotelNameSearchHTML);
-            }
-        })
-        hotelResultsBody.innerHTML = hotelNameSearchHTML;
-    } else {
-        hotelResultsBody.innerHTML = hotelResultsBodyHTML;
-    }
-}
-
-searchHotelButton.addEventListener('click', searchHotel);
-
-
 // Coming from the index page, with input data in the storage
 document.addEventListener('DOMContentLoaded', () => {
     const storedData = sessionStorage.getItem('searchInputs');
@@ -304,7 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 
-
 // store the user input to session storage to pass those to the search page
 const searchButton = document.getElementById('search-form');
 
@@ -325,6 +311,82 @@ function getFormInput(event) {
 }
 
 searchButton.addEventListener('submit', getFormInput);
+
+
+// hotels found after filter
+function showHotelsFound(hotelsfoundHTML) {
+    const hotelResultsBody = document.getElementById('hotel-results');
+
+    hotelResultsBody.innerHTML = hotelsfoundHTML;
+
+    hotelResultsBody.classList.remove('d-none');
+    hotelLoadMore.classList.remove('d-none');
+    hotelNoResultsBody.classList.add('d-none');
+}
+
+// no results found after filter
+function showNoHotelsFound() {
+    // const noResultsFoundSection = document.getElementById('hotel-results-and-more');
+    // noResultsFoundSection.innerHTML = `
+    //     <div class="no-results-found d-flex my-8 justify-content-center">
+    //         <p class="fs-3 fw-bold" style="letter-spacing: 2px;">--- No Hotels Found ---</p>
+    //     </div>
+    // `;
+    // return noResultsFoundSection;
+    hotelResultsBody.classList.add('d-none');
+    hotelLoadMore.classList.add('d-none');
+    hotelNoResultsBody.classList.remove('d-none');
+}
+
+
+
+// Search by Property Name Button
+const searchHotelButton = document.getElementById('search-hotel-button');
+// also update the search outputs span
+const hotelNameOutput = document.getElementById('search-result-location');
+const hotelCountOutput = document.getElementById('search-result-count');
+const initialHotelName = hotelNameOutput.textContent;
+const initialHotelCount = hotelCountOutput.textContent;
+
+function searchHotel() {
+    const hotelNameSearch = document.getElementById('input-hotel-name').value.trim().toLowerCase();
+
+    // console.log(hotelNameSearch, "hey");
+    let hotelNameSearchHTML = '';
+    let hotelCount = 0;
+
+    if (hotelNameSearch) {
+        hotels.forEach(hotel => {
+            const hotelName = hotel.name.toLowerCase();
+            if (hotelName.includes(hotelNameSearch)) {
+                hotelNameSearchHTML += hotelHTML(hotel);
+
+                console.log(hotelNameSearch);
+                // console.log(hotelNameSearchHTML);
+
+                hotelCount++;
+            }
+            // console.log(hotelName, "hiiii");
+        })
+
+        hotelNameOutput.textContent = hotelNameSearch.toUpperCase();
+        hotelCountOutput.textContent = hotelCount;
+
+        if (hotelNameSearchHTML) {
+            showHotelsFound(hotelNameSearchHTML);
+        } else {
+            showNoHotelsFound();
+        }
+    } else {
+        hotelNameOutput.textContent = initialHotelName;
+        hotelCountOutput.textContent = initialHotelCount;
+        // console.log(hotelNameSearch, "should be here when blank");
+        showAllHotels();
+    }
+}
+
+searchHotelButton.addEventListener('click', searchHotel);
+
 
 
 // apply the budget check box filter
@@ -352,12 +414,19 @@ function applyBudgetFilter() {
             const price = Number(hotel.newPrice.replace('$', '').replace(',', ''));
 
             if ( price >= budgetsMinRange && price <= budgetsMaxRange) {
-                budgetFilteredHotels += showHotelDetails(hotel);
+                budgetFilteredHotels += hotelHTML(hotel);
             }
         })
-        hotelResultsBody.innerHTML = budgetFilteredHotels;
+
+        if (budgetFilteredHotels) {
+            // console.log(budgetsMaxRange, 'in range is checked');
+            showHotelsFound(budgetFilteredHotels);
+        } else {
+            showNoHotelsFound();
+        }
+        
     } else {
-        hotelResultsBody.innerHTML = hotelResultsBodyHTML;
+        showAllHotels();
     }
 }
 
