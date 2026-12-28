@@ -1,0 +1,51 @@
+product_id,name,category,price,stock_qty,color,tags,description
+P101,AeroRun Mesh Sneakers,Footwear,4290,24,Black,"sneakers, running, mesh, lightweight",Breathable mesh sneakers with cushioned insoles provide comfortable support for daily walks and light exercise.
+P102,AeroRun Mesh Sneakers,Footwear,4590,0,White,"sneakers, running, mesh, lightweight",The white AeroRun sneakers pair a breathable upper with a flexible cushioned sole for everyday use.
+P103,AeroRun Mesh Sneakers,Footwear,3990,3,Navy,"sneakers, running, mesh, lightweight",Navy mesh sneakers offer a flexible fit and lightweight cushioning for casual activities.
+P104,Heritage Leather Loafers,Footwear,5890,15,Brown,"loafers, leather, formal, office",Smooth leather loafers have a cushioned footbed and a polished shape suited to office wear.
+P105,Heritage Leather Loafers,Footwear,6290,4,Black,"loafers, leather, formal, office",Black leather loafers provide a versatile formal style with a comfortable padded insole.
+P106,TrailGrip Hiking Boots,Footwear,8490,11,Olive,"hiking boots, outdoor, grip, trekking",Rugged hiking boots feature a supportive ankle design and grippy outsole for outdoor trails.
+P107,TrailGrip Hiking Boots,Footwear,8990,0,Charcoal,"hiking boots, outdoor, grip, trekking",Charcoal hiking boots combine a durable upper with a traction-focused sole for uneven paths.
+P108,Canvas Everyday Slip-ons,Footwear,1890,32,Beige,"slip-ons, canvas, casual, lightweight",Easy-to-wear canvas slip-ons offer a simple casual option for errands and relaxed outings.
+P109,CushionStep Comfort Sandals,Footwear,1390,2,Tan,"sandals, comfort, casual, summer",Soft footbed sandals provide comfortable everyday footwear for warm weather and short outings.
+P110,CourtFlex Training Shoes,Footwear,5290,18,White,"training shoes, court, sports, sneakers",CourtFlex shoes offer lateral support and a durable sole for indoor training and recreational games.
+P111,Nova X 5G Smartphone,Electronics,38900,9,Midnight Blue,"smartphone, 5G, mobile, camera","The Nova X combines a vivid display, versatile camera system and dependable battery life for daily use."
+P112,Nova X 5G Smartphone,Electronics,37900,0,Graphite,"smartphone, 5G, mobile, camera",This graphite Nova X edition offers the same responsive performance and camera features in a dark finish.
+P113,Nova X 5G Smartphone,Electronics,36900,12,Mint Green,"smartphone, 5G, mobile, camera",A mint green Nova X features a bright screen and practical camera tools for everyday photography.
+P114,Pulse Wireless Earbuds,Electronics,3490,26,Black,"earbuds, wireless, bluetooth, audio",Compact Bluetooth earbuds deliver clear everyday audio and come with a portable charging case.
+P115,Pulse Wireless Earbuds,Electronics,3690,0,Lavender,"earbuds, wireless, bluetooth, audio",Lavender wireless earbuds provide convenient listening and a compact case for travel.
+P116,ViewPoint 27-inch Monitor,Electronics,22900,7,Black,"monitor, display, computer, office","A 27-inch Full HD monitor provides a spacious workspace for study, office tasks and entertainment."
+P117,KeyPro Mechanical Keyboard,Electronics,6490,3,White,"keyboard, mechanical, computer, gaming",A mechanical keyboard with tactile switches offers responsive typing for work and gaming.
+P118,SilentClick Wireless Mouse,Electronics,1590,42,Grey,"mouse, wireless, computer, office",This wireless mouse combines quiet-click buttons with an ergonomic shape for everyday computer use.
+P119,SoundWave Portable Speaker,Electronics,4790,14,Blue,"speaker, bluetooth, portable, audio",A portable Bluetooth speaker delivers clear sound and is convenient to carry between rooms or outdoors.
+P120,PowerCore 20000 Power Bank,Electronics,3290,1,Black,"power bank, charger, portable, battery",A 20000 mAh power bank provides portable charging for compatible phones and small electronic devices.
+P121,BrewMate Drip Coffee Maker,Home,7490,11,Stainless Steel,"coffee maker, kitchen, appliance, coffee",A compact drip coffee maker prepares fresh coffee at home with a straightforward one-button control.
+P122,BrewMate Drip Coffee Maker,Home,6990,0,Matte Black,"coffee maker, kitchen, appliance, coffee",The matte black BrewMate offers convenient countertop coffee brewing with a clean modern finish.
+P123,CloudSoft Memory Foam Pillow,Home,2190,19,White,"pillow, bedding, memory foam, bedroom",A supportive memory foam pillow contours gently to the head and neck for a comfortable night's rest.
+P124,CloudSoft Memory Foam Pillow,Home,2390,4,Light Grey,"pillow, bedding, memory foam, bedroom",This light grey pillow combines contouring foam support with a removable washable cover.
+P125,Nordic Ceramic Table Lamp,Home,3890,6,Cream,"lamp, lighting, ceramic, decor",A ceramic table lamp with a fabric shade adds warm ambient light to a bedside or reading corner.
+P126,AquaPure Filter Jug,Home,1690,28,Clear,"water filter, jug, kitchen, filtration",A reusable filter jug helps reduce selected impurities in tap water and fits neatly in most refrigerators.
+P127,Bamboo Desk Organizer,Home,990,0,Natural,"organizer, storage, bamboo, desk",A bamboo organizer keeps stationery and small household essentials arranged on desks or shelves.
+P128,SoftWeave Cotton Bedsheet Set,Home,3290,3,Sage Green,"bedsheet, cotton, bedding, bedroom",A breathable cotton bedsheet set adds a soft feel and coordinated colour to a bedroom.
+P129,Ceramic Nonstick Cookware Set,Home,8990,13,Stone Grey,"cookware, kitchen, nonstick, pots",A multi-piece cookware set has ceramic nonstick surfaces for convenient everyday meal preparation.
+P130,GlowDaily Hydrating Moisturizer,Beauty,890,35,White,"moisturizer, skincare, hydration, face",A lightweight daily moisturizer helps keep skin feeling hydrated without a heavy finish.
+P131,GlowDaily Hydrating Moisturizer,Beauty,990,0,Blue,"moisturizer, skincare, hydration, face",This alternate GlowDaily package contains the same lightweight moisturizer in a travel-friendly size.
+P132,PureBalance Facial Cleanser,Beauty,650,22,Clear,"cleanser, skincare, face wash, gentle",A gentle facial cleanser removes everyday dirt and excess oil while leaving skin feeling refreshed.
+P133,SunShield SPF 50 Lotion,Beauty,1250,5,Yellow,"sunscreen, SPF 50, sun care, skincare",A broad-spectrum SPF 50 sunscreen lotion is designed for daily sun protection when used as directed.
+P134,SilkFinish Hair Serum,Beauty,780,16,Amber,"hair serum, haircare, shine, frizz",A smoothing hair serum adds shine and helps manage the appearance of dry or frizzy hair.
+P135,VelvetMatte Lipstick,Beauty,590,12,Rose,"lipstick, makeup, matte, lips",A velvet-matte lipstick offers rich colour payoff with a comfortable finish for everyday makeup.
+P136,VelvetMatte Lipstick,Beauty,620,0,Berry,"lipstick, makeup, matte, lips",The berry shade provides a deeper colour option with the same smooth velvet-matte texture.
+P137,FreshMist Body Spray,Beauty,490,27,Aqua,"body spray, fragrance, fresh, personal care",A refreshing body spray offers a light everyday fragrance in a convenient spray bottle.
+P138,CottonEase Everyday T-Shirt,Clothing,790,40,Black,"t-shirt, cotton, casual, basics",A classic cotton T-shirt has a comfortable regular fit for casual outfits and daily wear.
+P139,CottonEase Everyday T-Shirt,Clothing,790,12,White,"t-shirt, cotton, casual, basics",The white CottonEase T-shirt is a versatile wardrobe basic made for relaxed everyday outfits.
+P140,UrbanFit Denim Jeans,Clothing,2490,18,Dark Blue,"jeans, denim, casual, trousers",Dark blue denim jeans feature a regular fit that pairs easily with casual shirts and T-shirts.
+P141,UrbanFit Denim Jeans,Clothing,2690,12,Black,"jeans, denim, casual, trousers",Black denim jeans provide a versatile option for everyday and smart-casual outfits.
+P142,BreezeLight Cotton Kurti,Clothing,1890,12,Maroon,"kurti, cotton, ethnic, casual",A breathable cotton kurti with a comfortable cut suits everyday wear and casual gatherings.
+P143,BreezeLight Cotton Kurti,Clothing,1990,12,Teal,"kurti, cotton, ethnic, casual",The teal BreezeLight kurti offers a fresh colour option in a soft and breathable cotton fabric.
+P144,RainGuard Lightweight Jacket,Clothing,4290,12,Navy,"jacket, rainwear, lightweight, outdoor",A lightweight water-resistant jacket provides an extra layer for unpredictable weather and outdoor commutes.
+P145,Classic Oxford Shirt,Clothing,2190,15,Sky Blue,"shirt, oxford, formal, office",A cotton-blend Oxford shirt has a neat collar and versatile design for office or smart-casual wear.
+P146,Metro Crossbody Bag,Accessories,1590,21,Black,"bag, crossbody, travel, everyday",A compact crossbody bag keeps daily essentials organised while leaving hands free during commutes.
+P147,Metro Crossbody Bag,Accessories,1790,12,Tan,"bag, crossbody, travel, everyday",The tan Metro bag offers practical compartments in a warm neutral colour for everyday use.
+P148,ChronoFit Digital Watch,Accessories,3290,9,Black,"watch, digital, sports, timepiece",A digital wristwatch features an easy-to-read display and useful timekeeping functions for daily routines.
+P149,Stainless Steel Water Bottle,Accessories,890,12,Silver,"water bottle, reusable, stainless steel, travel","A reusable stainless steel bottle keeps drinks close at hand at school, work or while travelling."
+P150,Everyday Polarized Sunglasses,Accessories,2490,14,Tortoiseshell,"sunglasses, polarized, eyewear, outdoor",Polarized sunglasses help reduce glare in bright conditions and add a classic finish to casual outfits.
