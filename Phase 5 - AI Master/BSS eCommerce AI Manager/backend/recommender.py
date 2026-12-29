@@ -1,0 +1,211 @@
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+"""
+data = {"x": [20, 40, 60], "y": [200, 400, 600], "z": [20, 20, 20]}
+data_df = pd.DataFrame(data)
+data_cols = ["x", "z"]
+print("Aggregate on practice data, with axis=0: ", data_df.agg(sum))   # axis=0, performs on row
+print("Aggregate on practice data, with axis=1: ", data_df.agg(sum, axis=1))   # axis=1, performs on column
+print("Aggregate on practice data, with axis=1, for particular rows: ", data_df[data_cols].agg(sum, axis=1))   # axis=1, performs on column
+
+data_df["combined_data"] = data_df[data_cols].fillna("").astype(str).agg(" ".join, axis=1)
+print(data_df)
+
+# Initialize TF-IDF vectorizer
+vectorizer = TfidfVectorizer()
+# Convert product text into TF-IDF vectors
+tfidf_matrix = vectorizer.fit_transform(data_df["combined_data"])
+
+# Display matrix dimensions
+print("TF-IDF matrix shape:", tfidf_matrix.shape)   # output: 3x3 means 3 rows/data and 3 unique features/terms
+print("TF-IDF matrix:", tfidf_matrix)
+print("TF-IDF feature names:", vectorizer.get_feature_names_out(data_df["combined_data"]))
+
+# Calculate similarity between all products
+similarity_matrix = cosine_similarity(tfidf_matrix)
+
+print("Similarity matrix shape:", similarity_matrix.shape)   # output: 3x3 means 3 rows/data and 3 rows/data
+
+# Compare the first product with all products
+print("Similarity scores:", similarity_matrix)
+"""
+
+# Load product dataset
+df = pd.read_csv("data/products.csv")
+
+# Display the first five products
+#print(df.head())
+
+# Combine name, category, color, tags and description into one text field per product
+# Combine product text fields as instructed in the doc
+combined_columns = ["name", "category", "color", "tags", "description"]
+
+df["product_text"] = df[combined_columns].fillna("").agg(" ".join, axis=1)
+
+# Display product id with combined product text
+#print(df[["product_id", "product_text"]].head())
+
+# Initialize TF-IDF vectorizer
+vectorizer = TfidfVectorizer()
+
+# Convert product text into TF-IDF vectors   (fit_transform: on train data, learns parameters)
+tfidf_matrix = vectorizer.fit_transform(df["product_text"])
+
+# Display matrix dimensions
+print("TF-IDF matrix shape:", tfidf_matrix.shape)
+
+# Calculate similarity between all products
+similarity_matrix = cosine_similarity(tfidf_matrix)
+
+print("Similarity matrix shape:", similarity_matrix.shape)
+
+# Compare the first product with all products
+#print("Similarity scores:", similarity_matrix[0])
+
+"""
+# Get similarity scores for P101
+scores = similarity_matrix[0]
+
+# Get indices of products sorted by similarity (highest first)
+sorted_indices = scores.argsort()[::-1]
+
+# Exclude P101 and select the next 5 products
+top_indices = [i for i in sorted_indices if i != 0][:5]
+
+# Display recommended products
+print("\nTop 5 similar products for P101:")
+
+for i in top_indices:
+    print(df.iloc[i]["product_id"], df.iloc[i]["name"], scores[i])
+"""
+
+
+# ============================== SEARCH FUNCTION ==============================
+def search(query, max_price=None, category=None, top_k=5):
+    # Convert search query into a TF-IDF vector
+    query_vector = vectorizer.transform([query])
+
+    # Calculate similarity between query and all products
+    query_scores = cosine_similarity(query_vector, tfidf_matrix).flatten()
+
+    # Check if no product matches the query
+    if query_scores.max() == 0:
+        return {
+            "message": "No matching products found.",
+            "results": []
+        }
+
+    # Create a copy of the product DataFrame
+    results = df.copy()
+
+    # Add similarity scores to the new df
+    results["similarity_score"] = query_scores.round(4)
+
+    # Store products with similarity score greater than 0
+    results = results[results["similarity_score"] > 0]
+
+    # Apply maximum price filter if passed
+    if max_price is not None:
+        results = results[ results["price"] <= max_price ]
+
+    # Apply category filter if passed
+    if category is not None:
+        results = results[ results["category"].str.lower() == category.lower() ]
+
+    # Sort by similarity score (highest first)
+    results = results.sort_values(by="similarity_score", ascending=False)
+
+    # Select top K products
+    results = results.head(top_k)
+
+    # Handle cases where filters return no products
+    if results.empty:
+        return {
+            "message": "No products found matching the selected filters.",
+            "results": []
+        }
+
+    # Return product information and similarity scores
+    return {
+        "message": "Products found successfully.",
+        "results": results[
+            ["product_id", "name", "category", "color", "price", "stock_qty", "similarity_score"]
+        ]   #.to_dict(orient="records")   #for json type...later
+    }
+
+# Test product search
+search_results = search("black leather shoes")
+# search_results = search("black leather shoes", 6000, "footwear")
+# search_results = search("lavender flower vase")
+# search_results = search("glass flower vase", top_k=10)
+
+print("\nSearch Results:")
+print(search_results)
+
+
+# ============================== SIMILAR FUNCTION ==============================
+def similar(product_id, max_price=None, category=None, top_k=5):
+    product_id = product_id.strip().upper()
+    # Check whether the product ID exists
+    if product_id not in df["product_id"].values:
+        return {
+            "message": f"Product ID {product_id} not found.",
+            "results": []
+        }
+
+    # Find the index of the selected product
+    product_index = df.index[df["product_id"] == product_id][0]
+
+    # Get similarity scores for the selected product
+    product_scores = similarity_matrix[product_index]
+
+    # Create a copy of the product DataFrame
+    results = df.copy()
+
+    # Add similarity scores
+    results["similarity_score"] = product_scores.round(4)
+
+    # Store products with similarity score greater than 0
+    results = results[results["similarity_score"] > 0]
+
+    # Exclude the selected product itself
+    results = results[results["product_id"] != product_id]
+
+    # Apply maximum price filter if passed
+    if max_price is not None:
+        results = results[ results["price"] <= max_price ]
+
+    # Apply category filter if passed
+    if category is not None:
+        results = results[ results["category"].str.lower() == category.lower() ]
+
+    # Sort by similarity score (highest first)
+    results = results.sort_values(by="similarity_score", ascending=False)
+
+    # Select top K products
+    results = results.head(top_k)
+
+    # Handle cases where no products match the filters
+    if results.empty:
+        return {
+            "message": "No similar products found.",
+            "results": []
+        }
+
+    # Return product information and similarity scores
+    return {
+        "message": "You may also like.",
+        "results": results[
+            ["product_id", "name", "category", "color", "price", "stock_qty", "similarity_score"]
+        ]
+    }
+
+# Test similar products
+similar_results = similar("P101")
+# similar_results = similar("P191")
+# similar_results = similar("P110", 8000, None, 10)
+
+print("\nSimilar Products:")
+print(similar_results)
