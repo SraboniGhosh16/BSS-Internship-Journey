@@ -42,3 +42,58 @@ Output only the CSV content, including the header row, without commentary or Mar
 - No unexpected categories were found.
 
 **Status:** Dataset generated and validated successfully.
+
+
+
+
+### Prompt 2: Generate sales.csv
+
+Generate fictional daily sales data for the 50 products in the existing `products.csv` as CSV with columns: `date, product_id, units_sold`.
+
+Requirements:
+
+- Generate sales records for exactly 30 consecutive days, from 2026-11-30 to 2026-12-29.
+- Use all 50 product IDs from P101 to P150, matching the existing `products.csv`.
+- Include one record per product per day, resulting in exactly 1,500 data rows.
+- Use realistic and varied sales patterns, including high, moderate, low, occasional, and zero sales.
+- Set `units_sold` as a non-negative integer, using 0 when a product makes no sales.
+- Ensure the last 7 days contain varied sales activity to support the Stock-Out Alert feature.
+- Allow products currently out of stock to have historical sales.
+- Ensure all fields are populated, with no duplicate date-product combinations or invalid product IDs.
+
+Output only the CSV content, including the header row, without commentary or Markdown formatting.
+
+
+## **Dataset Validation - sales.csv**
+
+**File:** `data/sales.csv`
+
+**Description:** Contains 1,500 fictional daily sales records for 50 products over 30 consecutive days.
+
+### **Dataset Summary**
+
+| Property                           | Result                   |
+| ---------------------------------- | ------------------------ |
+| Total sales records                | 1,500                    |
+| Unique product IDs                 | 50                       |
+| Date range                         | 2026-11-30 to 2026-12-29 |
+| Unique dates                       | 30                       |
+| Records per product                | 30                       |
+| Units sold range                   | 0–9                      |
+| Total units sold                   | 1,775                    |
+| Zero-sales records                 | 894                      |
+| Empty cells                        | 0                        |
+| Last 7 days sales                  | 408 units                |
+| Products with sales in last 7 days | 40                       |
+
+### **Validation Checks**
+
+- All required columns are present.
+- All 50 product IDs match those in `products.csv`.
+- No invalid or missing product IDs were found.
+- Every product has 30 sales records.
+- No missing, empty, negative, or non-integer sales values were found.
+- Sales records cover the required 30-day period.
+- The last 7 days contain sales activity across 40 products.
+
+**Status:** Dataset generated and validated successfully.
