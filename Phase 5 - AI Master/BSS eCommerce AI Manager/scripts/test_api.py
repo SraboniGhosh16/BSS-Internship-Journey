@@ -22,3 +22,18 @@ response = client.models.generate_content(
 )
 
 print(response.text)
+
+
+# Get input from the user
+user_input = input("You: ")
+
+# Send the input to Gemini
+response = client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents=f"""Answer the following question in a maximum of two sentences.
+    Be clear and concise.
+    User question: {user_input}"""
+)
+
+# Display Gemini's response
+print("Gemini:", response.text)
