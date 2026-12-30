@@ -21,8 +21,9 @@ class StoreAssistant:
         # Initialize product recommender as imported
         self.Recommender = ProductRecommender()
 
-        # Store conversation history
+        # Store chat history
         self.chat_history = []
+
 
     # ============================== GET PRODUCTS METHOD ==============================
     # This method retrives the products from products.csv using search method inside recommender.py
@@ -66,7 +67,7 @@ class StoreAssistant:
 
 
     # ============================== SYSTEM PROMPT METHOD ==============================
-    # This method sends a default/basic prompt to the AI so that it can follow the instructions/rules
+    # This method returns a default/basic prompt for the AI so that it can follow the instructions/rules
     def system_prompt(self):
         return """
         You are a eCommerce store assistant.
@@ -78,13 +79,25 @@ class StoreAssistant:
         3. Always mention the price and stock availability when relevant.
         4. If a product has stock quantity 0, inform the customer that it is out of stock.
         5. Do not invent product names, prices, colors or stock quantities.
-        6. Keep your answers clear and concise.
+        6. Whenever you mention a product, include its Product ID in square brackets. Example: Pulse Wireless Earbuds [P115].
+        7. Always use the chat history to understand follow-up questions.
+        8. Resolve references such as "it", "that one", "the black one" and "the same colour" using the previous conversation.
+        9. When a customer asks a follow-up question, identify the relevant product from the conversation history before answering.
+        10. Keep your answers clear and concise.
         """
 
 
     # ============================== AI RESPONSE METHOD ==============================
-    # This method sends a default/basic prompt to the AI so that it can follow the instructions/rules
+    # This method sends the full propmt and questions with retrived products details. And also receives the answer from Gemini
     def ai_response(self, question, product_informations, products):
+        # Store previous chat content
+        chat_content = ""
+
+        for chat in self.chat_history:
+            chat_content += (
+                f"{chat['role']}: {chat['content']}\n"
+            )
+        
         # Get system instructions
         instructions_prompt = self.system_prompt()
 
@@ -98,10 +111,13 @@ class StoreAssistant:
         Available Product Information:
         {product_informations}
 
+        Previous Conversation:
+        {chat_content}
+
         Provide a helpful answer based only on the available product information following the rules.
         """
 
-        # Get product IDs used in the product informations
+        # Get product IDs in the product informations
         product_ids = [
             product["product_id"] for product in products
         ]
@@ -117,10 +133,42 @@ class StoreAssistant:
                         "temperature": 0.2
                         }
                 )
+
+            # Save this chat
+            answer = response.text
+
+            # Get product IDs used in the response from product informations
+            product_ids_used = [
+                product["product_id"] for product in products
+                if product["product_id"] in answer
+                ]
+
+            # Get product informations used in the response from product informations
+            products_used = [
+                product for product in products
+                if product["product_id"] in product_ids_used
+                ]
+
+            # Store customer question
+            self.chat_history.append({
+                "role": "Customer",
+                "content": question
+            })
+
+            # Store AI Assistant response and products used
+            self.chat_history.append({
+                "role": "Assistant",
+                "content": answer,
+                "products": products_used
+            })
+
+            # Keep only the last 6 chat history
+            self.chat_history = self.chat_history[-6:]
+
             # Return when successful
             return {
                     "response": response.text,
-                    "product_ids": product_ids
+                    "product_ids": product_ids_used
                 }
         
         # For unsuccessful interaction
@@ -146,30 +194,66 @@ if __name__ == "__main__":
     print("Store Assistant initialized successfully!")
     print("Number of Products loaded:", len(assistant.Recommender.df))
 
-    question = "Do you have wireless earbuds?"
-    # question = "Which shoes are under 2,000 taka?"
+    # # question = "Do you have wireless earbuds?"
+    # # question = "Which shoes are under 2,000 taka?"
+    # question = "Do you have black leather shoe?"
 
-    products = assistant.get_products(question)
+    # products = assistant.get_products(question)
 
-    print("\nRetrieved Products:", products)
-    # print(products)
+    # print("\nRetrieved Products:\n", products)
+    # # print(products)
 
-    informations = assistant.prepare_products(products)
+    # informations = assistant.prepare_products(products)
 
-    print("\nProduct Informations for Gemini:", informations)
-    # print(informations)
+    # print("\nProduct Informations for Gemini:\n", informations)
+    # # print(informations)
 
-    instruct_prompt = assistant.system_prompt()
-    print("\nSystem Prompt:", instruct_prompt)
-    # print(instruct_prompt)
+    # instruct_prompt = assistant.system_prompt()
+    # print("\nSystem Prompt:\n", instruct_prompt)
+    # # print(instruct_prompt)
 
-    answer = assistant.ai_response(question, informations, products)
+    # answer = assistant.ai_response(question, informations, products)
 
-    print("\nCustomer Question:")
-    print(question)
+    # print("\nCustomer Question:")
+    # print(question)
 
-    print("\nGemini Response:")
-    print(answer["response"])
+    # print("\nGemini Response:")
+    # print(answer["response"])
 
-    print("\nProduct IDs used:")
-    print(answer["product_ids"])
+    # print("\nProduct IDs used:")
+    # print(answer["product_ids"])
+
+
+    print("============================== BSS eCommerce SMART STORE ASSISTANT ==============================")
+
+    print("Ask AI Assitant anything about the products...")
+    print("Type 'exit' to end the conversation.\n")
+
+    while True:
+        # Get customer's question input
+        question = input("You: ")
+
+        # Exit the conversation if input is exit
+        if question.lower().strip() == "exit":
+            print("\nEnding the chat with AI Assistant...")
+            break
+
+        # Get relevant products
+        products = assistant.get_products(question)
+
+        # Prepare product information
+        informations = assistant.prepare_products(products)
+
+        # Generate AI response
+        answer = assistant.ai_response(
+            question,
+            informations,
+            products
+        )
+
+        # Display AI response
+        print("\nAI Assistant:", answer["response"])
+
+        # Display product IDs used
+        print("Products Used:", answer["product_ids"])
+        # print()
