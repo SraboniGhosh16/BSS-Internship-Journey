@@ -1,7 +1,16 @@
 import pandas as pd
+import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from pathlib import Path
+from nltk.stem import SnowballStemmer
+
+# Reduces words to their base form by removing suffixes and prefixes
+stemmer = SnowballStemmer("english")
+def tokenize_and_stem(text):
+    words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
+    stemmed_words = [ stemmer.stem(word) for word in words ]
+    return stemmed_words
 
 # ============================== ProductRecommender Class ==============================
 class ProductRecommender:
@@ -17,7 +26,10 @@ class ProductRecommender:
         self.df["product_text"] = self.df[combined_columns].fillna("").agg(" ".join, axis=1)
 
         # Initialize TF-IDF vectorizer
-        self.vectorizer = TfidfVectorizer()
+        # self.vectorizer = TfidfVectorizer()
+
+        # Initialize TF-IDF vectorizer with Stemmer
+        self.vectorizer = TfidfVectorizer( tokenizer=tokenize_and_stem, token_pattern=None)
 
         # Generate TF-IDF vectors
         self.tfidf_matrix = self.vectorizer.fit_transform(self.df["product_text"])
@@ -25,8 +37,65 @@ class ProductRecommender:
         # Calculate similarity between all products
         self.similarity_matrix = cosine_similarity(self.tfidf_matrix)
 
+
+    # ============================== QUERY FILTER METHOD ==============================
+    def query_filter(self, query):
+        max_price = None
+        category = None
+
+        # Find maximum price in the query
+        price_pattern = r"(?:under|below|less than)\s*(?:bdt|tk)?\s*((?:\d{1,3}(?:,\d{3})+)|\d+)"
+        price_match = re.search(price_pattern, query.lower())
+
+        # If query has max price condition
+        if price_match:
+            max_price = int(price_match.group(1).replace(",", ""))
+
+            # Remove the price condition from the search query
+            query = re.sub(price_pattern, "", query.lower()).strip()
+
+        # Find category name/keywords in the query
+        category_keywords = {
+            "Footwear": ["shoe", "shoes", "sneaker", "sneakers", "sandal", "sandals", "slipper", "slippers"],
+            "Electronics": ["earbuds", "headphones", "mouse", "keyboard", "laptop", "phone"],
+            "Clothing": ["shirt", "shirts", "t-shirt", "jeans", "jacket", "dress"],
+            "Home": ["coffee maker", "furniture", "appliance"],
+            "Accessories": ["bag", "bags", "watch", "wallet"],
+            "Sports": ["football", "basketball", "racket"]
+        }
+
+        # Go through every keyword of each category until one category is decided
+        for category_name, keywords in category_keywords.items():
+            for keyword in keywords:
+                keyword_pattern = r"\b" + re.escape(keyword) + r"\b"
+                keyword_match = re.search(keyword_pattern, query.lower())
+
+                # If keyword in query matches any category keywords
+                if keyword_match:
+                    category = category_name
+                    # Remove the price condition from the search query
+                    # query = re.sub(keyword_pattern, "", query).strip()
+                    break
+
+            if category:
+                break
+
+        return query, max_price, category
+
+    
     # ============================== SEARCH METHOD ==============================
     def search(self, query, max_price=None, category=None, top_k=5):
+        # Extract price condition from query
+        query, query_price, query_category = self.query_filter(query)
+
+        # Use extracted price from query if max_price is not provided
+        if max_price is None:
+            max_price = query_price
+
+        # Use extracted category from query if category is not provided
+        if category is None:
+            category = query_category
+        
         # Convert search query into a TF-IDF vector
         query_vector = self.vectorizer.transform([query])
 
@@ -141,10 +210,18 @@ if __name__ == "__main__":
     recommender = ProductRecommender()
 
     # Test product search
-    search_results = recommender.search("black leather shoes")
+    # search_results = recommender.search("black leather shoes")
+    # search_results = recommender.search("black leather shoe under 2000")
     # search_results = recommender.search("black leather shoes", 6000, "footwear")
     # search_results = recommender.search("lavender flower vase")
     # search_results = recommender.search("glass flower vase", top_k=10)
+    # print("\nSearch Results:")
+    # print(search_results)
+
+    # Test product search with query filter
+    query = "shoe under 2000"
+    
+    search_results = recommender.search(query=query)
     print("\nSearch Results:")
     print(search_results)
 

@@ -1,14 +1,14 @@
 product_id,name,category,price,stock_qty,color,tags,description
-P101,AeroRun Mesh Sneakers,Footwear,4290,24,Black,"sneakers, running, mesh, lightweight",Breathable mesh sneakers with cushioned insoles provide comfortable support for daily walks and light exercise.
-P102,AeroRun Mesh Sneakers,Footwear,4590,0,White,"sneakers, running, mesh, lightweight",The white AeroRun sneakers pair a breathable upper with a flexible cushioned sole for everyday use.
-P103,AeroRun Mesh Sneakers,Footwear,3990,3,Navy,"sneakers, running, mesh, lightweight",Navy mesh sneakers offer a flexible fit and lightweight cushioning for casual activities.
-P104,Heritage Leather Loafers,Footwear,5890,15,Brown,"loafers, leather, formal, office",Smooth leather loafers have a cushioned footbed and a polished shape suited to office wear.
-P105,Heritage Leather Loafers,Footwear,6290,4,Black,"loafers, leather, formal, office",Black leather loafers provide a versatile formal style with a comfortable padded insole.
-P106,TrailGrip Hiking Boots,Footwear,8490,11,Olive,"hiking boots, outdoor, grip, trekking",Rugged hiking boots feature a supportive ankle design and grippy outsole for outdoor trails.
-P107,TrailGrip Hiking Boots,Footwear,8990,0,Charcoal,"hiking boots, outdoor, grip, trekking",Charcoal hiking boots combine a durable upper with a traction-focused sole for uneven paths.
-P108,Canvas Everyday Slip-ons,Footwear,1890,32,Beige,"slip-ons, canvas, casual, lightweight",Easy-to-wear canvas slip-ons offer a simple casual option for errands and relaxed outings.
-P109,CushionStep Comfort Sandals,Footwear,1390,2,Tan,"sandals, comfort, casual, summer",Soft footbed sandals provide comfortable everyday footwear for warm weather and short outings.
-P110,CourtFlex Training Shoes,Footwear,5290,18,White,"training shoes, court, sports, sneakers",CourtFlex shoes offer lateral support and a durable sole for indoor training and recreational games.
+P101,AeroRun Mesh Sneakers,Footwear,4290,24,Black,"sneakers, shoes, running, mesh, lightweight",Breathable mesh sneakers with cushioned insoles provide comfortable support for daily walks and light exercise.
+P102,AeroRun Mesh Sneakers,Footwear,4590,0,White,"sneakers, shoes, running, mesh, lightweight",The white AeroRun sneakers pair a breathable upper with a flexible cushioned sole for everyday use.
+P103,AeroRun Mesh Sneakers,Footwear,3990,3,Navy,"sneakers, shoes, running, mesh, lightweight",Navy mesh sneakers offer a flexible fit and lightweight cushioning for casual activities.
+P104,Heritage Leather Loafers,Footwear,5890,15,Brown,"loafers, shoes, leather, formal, office",Smooth leather loafers have a cushioned footbed and a polished shape suited to office wear.
+P105,Heritage Leather Loafers,Footwear,6290,4,Black,"loafers, shoes, leather, formal, office",Black leather loafers provide a versatile formal style with a comfortable padded insole.
+P106,TrailGrip Hiking Boots,Footwear,8490,11,Olive,"hiking boots, shoes, outdoor, grip, trekking",Rugged hiking boots feature a supportive ankle design and grippy outsole for outdoor trails.
+P107,TrailGrip Hiking Boots,Footwear,8990,0,Charcoal,"hiking boots, shoes, outdoor, grip, trekking",Charcoal hiking boots combine a durable upper with a traction-focused sole for uneven paths.
+P108,Canvas Everyday Slip-ons,Footwear,1890,32,Beige,"slip-ons, shoes, canvas, casual, lightweight",Easy-to-wear canvas slip-ons offer a simple casual option for errands and relaxed outings.
+P109,CushionStep Comfort Sandals,Footwear,1390,2,Tan,"sandals, shoes, comfort, casual, summer",Soft footbed sandals provide comfortable everyday footwear for warm weather and short outings.
+P110,CourtFlex Training Shoes,Footwear,5290,18,White,"training shoes, shoes, court, sports, sneakers",CourtFlex shoes offer lateral support and a durable sole for indoor training and recreational games.
 P111,Nova X 5G Smartphone,Electronics,38900,9,Midnight Blue,"smartphone, 5G, mobile, camera","The Nova X combines a vivid display, versatile camera system and dependable battery life for daily use."
 P112,Nova X 5G Smartphone,Electronics,37900,0,Graphite,"smartphone, 5G, mobile, camera",This graphite Nova X edition offers the same responsive performance and camera features in a dark finish.
 P113,Nova X 5G Smartphone,Electronics,36900,12,Mint Green,"smartphone, 5G, mobile, camera",A mint green Nova X features a bright screen and practical camera tools for everyday photography.
